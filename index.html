@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>JONATHAN X GAMING — Official Telegram Channel</title>
+
+  <!-- ===== META TAGS ===== -->
+  <meta name="description" content="Join JONATHAN X GAMING on Telegram. Free daily gaming content, clips, and updates. 1-tap access.">
+  <meta name="keywords" content="JONATHAN X GAMING, Telegram, gaming, join, free">
+  <meta name="author" content="JONATHAN X GAMING">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JONATHAN X GAMING — Official Telegram Channel">
+  <meta property="og:description" content="Join JONATHAN X GAMING on Telegram. Free daily gaming content, clips, and updates.">
+  <meta property="og:image" content="logo.jpg">
+  <meta property="og:url" content="https://yourdomain.com">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JONATHAN X GAMING — Official Telegram Channel">
+  <meta name="twitter:description" content="Join JONATHAN X GAMING on Telegram. Free daily gaming content, clips, and updates.">
+  <meta name="twitter:image" content="logo.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- ===== PIXEL CODE (Facebook) ===== -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;
+      n=f.fbq=function(){
+        n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)
+      };
+      if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+      t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1699478765216619');
+    fbq('track','PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1699478765216619&ev=PageView&noscript=1"/>
+  </noscript>
+
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --ink: #0d1117;
+      --muted: #667085;
+      --line: #e3e7ee;
+      --card: #ffffff;
+      --tg: #ec4899;
+      --tg2: #be185d;
+      --tg-soft: #fdeaf3;
+      --ok: #16a34a;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background: var(--bg);
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(120% 60% at 50% -10%, #fbdbea 0%, rgba(214, 236, 251, 0) 60%),
+        var(--bg);
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 420px;
+      margin: 0 auto;
+      padding: 14px 16px 234px;
+      position: relative;
+    }
+    .top {
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      animation: rise .6s .05s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px 7px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #344054;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      position: relative;
+    }
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--ok);
+      animation: ping 1.6s cubic-bezier(0, 0, .2, 1) infinite;
+    }
+    .profile {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .av-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: pop .7s .12s cubic-bezier(.2, 1.3, .4, 1) forwards;
+    }
+    .av-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--tg) 0deg, rgba(236, 72, 153, 0) 110deg, rgba(236, 72, 153, 0) 180deg, var(--tg) 290deg, var(--tg) 360deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+      animation: spin 3.2s linear infinite;
+    }
+    .av-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #f5dce8;
+    }
+    .avatar {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background-color: #dfe6ee;
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 10px 28px rgba(190, 24, 93, .22);
+    }
+    .verified {
+      position: absolute;
+      right: 4px;
+      bottom: 6px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(16, 24, 40, .12);
+    }
+    .verified svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+    .name {
+      margin-top: 12px;
+      font-size: 34px;
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      word-break: break-word;
+      opacity: 0;
+      animation: rise .6s .22s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .sub {
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: var(--muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      animation: rise .6s .3s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .sub svg {
+      width: 15px;
+      height: 15px;
+    }
+    .chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: rise .6s .38s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #344054;
+    }
+    .chip svg {
+      width: 14px;
+      height: 14px;
+      color: var(--tg2);
+    }
+    .feed-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 2px 11px;
+      opacity: 0;
+      animation: rise .6s .46s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .feed-head b {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .feed-head span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .feed-head span svg {
+      width: 13px;
+      height: 13px;
+    }
+    .post {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px 14px 14px;
+      margin-bottom: 14px;
+      min-height: 172px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px -12px rgba(16, 24, 40, .12);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: transform .2s;
+      animation: rise .55s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .post:nth-child(3) { animation-delay: .09s; }
+    .post:nth-child(4) { animation-delay: .18s; }
+    .post:active { transform: scale(.985); }
+    .p-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #dfe6ee;
+      background-size: cover;
+      background-position: center;
+      flex: none;
+    }
+    .p-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .p-tag {
+      margin-left: auto;
+      flex: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--tg2);
+      background: var(--tg-soft);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .p-body {
+      margin-top: 14px;
+      filter: blur(5px);
+      transition: filter .7s ease;
+      user-select: none;
+    }
+    .bar {
+      height: 9px;
+      border-radius: 5px;
+      background: #d5dbe4;
+      margin-top: 10px;
+    }
+    .bar.dk { background: #b9c2cf; }
+    .media {
+      height: 74px;
+      border-radius: 12px;
+      margin-top: 9px;
+      background:
+        radial-gradient(60% 90% at 20% 30%, #7cc9f5 0%, rgba(124, 201, 245, 0) 70%),
+        radial-gradient(50% 80% at 80% 70%, #f7b267 0%, rgba(247, 178, 103, 0) 70%),
+        linear-gradient(135deg, #dcecf8, #f3e6d8);
+    }
+    .lock {
+      position: absolute;
+      left: 50%;
+      top: 58%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f472b6 0%, var(--tg) 45%, var(--tg2) 100%);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -.005em;
+      white-space: nowrap;
+      text-decoration: none;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 8px 20px -6px rgba(190, 24, 93, .7);
+      transition: background .35s, transform .35s;
+      animation: nudge 2.4s ease-in-out infinite;
+    }
+    .lock svg { width: 15px; height: 15px; }
+    .lock .arr {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+      margin-left: 2px;
+    }
+    .lock .arr svg { width: 12px; height: 12px; }
+    .post:nth-child(3) .lock { animation-delay: .3s; }
+    .post:nth-child(4) .lock { animation-delay: .6s; }
+    .lock .u { display: none; }
+    .post::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -60%;
+      width: 45%;
+      background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
+      animation: sweep 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .post:nth-child(3)::after { animation-delay: .35s; }
+    .post:nth-child(4)::after { animation-delay: .7s; }
+
+    .cta {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 16px 16px calc(70px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(238, 241, 245, 0) 0%, rgba(238, 241, 245, .94) 22%, var(--bg) 46%);
+      z-index: 5;
+    }
+    .cta-in {
+      max-width: 420px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: rise .6s .55s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    #joinBtn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      height: 64px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: #fff;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f472b6 0%, var(--tg) 45%, var(--tg2) 100%);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 30px -10px rgba(190, 24, 93, .65);
+      animation: breathe 2.4s ease-in-out 1.4s infinite;
+      transition: transform .15s;
+    }
+    #joinBtn:active { transform: scale(.97); }
+    #joinBtn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -40%;
+      width: 30%;
+      transform: skewX(-20deg);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .45), rgba(255, 255, 255, 0));
+      animation: shine 2.8s ease-in-out .9s infinite;
+    }
+    .plane {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .plane svg {
+      width: 19px;
+      height: 19px;
+      margin-left: -2px;
+      color: var(--tg2);
+    }
+    .label {
+      font-size: 18.5px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .free {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      background: rgba(255, 255, 255, .22);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+    .note {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .note svg {
+      width: 14px;
+      height: 14px;
+      color: var(--ok);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes ping {
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    @keyframes sweep {
+      0% { left: -60%; }
+      55%, 100% { left: 130%; }
+    }
+    @keyframes shine {
+      0% { left: -40%; }
+      60%, 100% { left: 130%; }
+    }
+    @keyframes nudge {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+    }
+    @keyframes breathe {
+      0%, 100% {
+        box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 14px 30px -10px rgba(190, 24, 93, .65);
+      }
+      50% {
+        box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 18px 40px -8px rgba(190, 24, 93, .9);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+    @media (max-height: 700px) {
+      .av-wrap { width: 100px; height: 100px; }
+      .name { font-size: 30px; }
+      .profile { margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- top pill -->
+    <div class="top">
+      <div class="pill">
+        <span class="dot"></span> New posts inside
+      </div>
+    </div>
+
+    <!-- profile section -->
+    <div class="profile">
+      <div class="av-wrap">
+        <div class="av-track"></div>
+        <div class="av-ring"></div>
+        <div class="avatar" id="avatar" style="background-image:url('logo.jpg')"></div>
+        <div class="verified">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9L21.6 13l-1.9 2.3.1 3-2.8.9-1.6 2.6-2.9-.8L12 22.2l-2.4-1.8-3 .2-1-2.8-2.6-1.6.7-2.9L2.4 11l1.9-2.3-.1-3 2.8-.9 1.6-2.6 2.9.8z" fill="#ec4899"/>
+            <path d="M8 12.2l2.7 2.6L16.2 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="name" id="heroName">JONATHAN X GAMING</h1>
+      <p class="sub">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="11" fill="#ec4899"/>
+          <path d="M17.4 7.3L15.6 16.6c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1L8.5 13 5.7 12.1c-.6-.2-.6-.6.1-.9l10.9-4.2c.5-.2.9.1.7.3z" fill="#fff"/>
+        </svg>
+        Official Telegram channel
+      </p>
+      <div class="chips">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>Free to join
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+          </svg>Daily posts
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7z"/>
+          </svg>1-tap access
+        </span>
+      </div>
+    </div>
+
+    <!-- feed -->
+    <div class="feed">
+      <div class="feed-head">
+        <b>Latest posts</b>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+          </svg>Members only
+        </span>
+      </div>
+
+      <!-- post 1 -->
+      <div class="post">
+        <div class="p-top">
+          <div class="mini" style="background-image:url('logo.jpg')"></div>
+          <div class="p-name">JONATHAN X GAMING</div>
+          <div class="p-tag">PINNED</div>
+        </div>
+        <div class="p-body">
+          <div class="bar dk" style="width:62%"></div>
+          <div class="bar" style="width:94%"></div>
+          <div class="bar" style="width:78%"></div>
+        </div>
+        <a href="https://t.me/+qMZovdBLkEM2ZjQ1" class="lock" target="_blank" rel="noopener">
+          <span class="l">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="u">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </span>
+          <span class="lt">Join to get</span>
+          <span class="arr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- post 2 -->
+      <div class="post">
+        <div class="p-top">
+          <div class="mini" style="background-image:url('logo.jpg')"></div>
+          <div class="p-name">JONATHAN X GAMING</div>
+          <div class="p-tag">TODAY</div>
+        </div>
+        <div class="p-body">
+          <div class="bar dk" style="width:48%"></div>
+          <div class="media"></div>
+          <div class="bar" style="width:70%"></div>
+        </div>
+        <a href="https://t.me/+qMZovdBLkEM2ZjQ1" class="lock" target="_blank" rel="noopener">
+          <span class="l">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="u">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </span>
+          <span class="lt">Join to get</span>
+          <span class="arr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <!-- post 3 -->
+      <div class="post">
+        <div class="p-top">
+          <div class="mini" style="background-image:url('logo.jpg')"></div>
+          <div class="p-name">JONATHAN X GAMING</div>
+          <div class="p-tag">NEW</div>
+        </div>
+        <div class="p-body">
+          <div class="bar dk" style="width:56%"></div>
+          <div class="bar" style="width:88%"></div>
+          <div class="bar" style="width:66%"></div>
+        </div>
+        <a href="https://t.me/+qMZovdBLkEM2ZjQ1" class="lock" target="_blank" rel="noopener">
+          <span class="l">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </span>
+          <span class="u">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </span>
+          <span class="lt">Join to get</span>
+          <span class="arr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA button fixed bottom -->
+  <div class="cta">
+    <div class="cta-in">
+      <a href="https://t.me/+qMZovdBLkEM2ZjQ1" id="joinBtn" target="_blank" rel="noopener">
+        <span class="plane">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.4 3.6L2.9 10.7c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.8-.4l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L22.8 5c.3-1.4-.5-2-1.4-1.4zM9.6 14.1l8.3-7.6c.4-.3-.1-.5-.5-.2L7.3 12.7"/>
+          </svg>
+        </span>
+        <span class="label" id="btnLabel">Join the channel</span>
+        <span class="free">FREE</span>
+      </a>
+      <p class="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6L9 17l-5-5"/>
+        </svg>Opens directly in Telegram
+      </p>
+    </div>
+  </div>
+</body>
+</html>
