@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>JONATHAN X GAMING — Gaming Education & Community</title>
+
+  <!-- ===== META TAGS (Meta Approved) ===== -->
+  <meta name="description" content="Join JONATHAN X GAMING for educational gaming content, tips, and community updates. Learn gaming strategies, improve your skills, and stay informed. Free to join.">
+  <meta name="keywords" content="JONATHAN X GAMING, gaming education, learn gaming, gaming tips, Telegram community, gaming strategies">
+  <meta name="author" content="JONATHAN X GAMING">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JONATHAN X GAMING — Gaming Education & Community">
+  <meta property="og:description" content="Join JONATHAN X GAMING for educational gaming content, tips, and community updates. Learn gaming strategies and improve your skills. Free to join.">
+  <meta property="og:image" content="logo.jpg">
+  <meta property="og:url" content="https://yourdomain.com">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JONATHAN X GAMING — Gaming Education & Community">
+  <meta name="twitter:description" content="Join JONATHAN X GAMING for educational gaming content, tips, and community updates. Free to join.">
+  <meta name="twitter:image" content="logo.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+
+  
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '916897584782809');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=916897584782809&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #070b14;
+      --blue: #1f6bff;
+      --blue-glow: rgba(31, 107, 255, .65);
+      --soft: #8a9bb5;
+      --line: rgba(255, 255, 255, .08);
+      --card: rgba(255, 255, 255, .04);
+      --display: 'Orbitron', 'Inter', sans-serif;
+      --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --accent: #22d3ee;
+    }
+
+    html, body {
+      background: var(--bg);
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    body {
+      font-family: var(--body);
+      color: #e6e9f2;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    /* ===== BACKGROUND FX ===== */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .beam {
+      position: absolute;
+      width: 60vmax;
+      height: 60vmax;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .35;
+    }
+    .m1 {
+      background: radial-gradient(circle, #1f6bff 0%, transparent 70%);
+      top: -20vmax;
+      left: -10vmax;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .m2 {
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      bottom: -25vmax;
+      right: -15vmax;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    }
+
+    .bars {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 0 8%;
+      opacity: .12;
+    }
+    .bars i {
+      flex: 1;
+      background: linear-gradient(180deg, var(--blue), transparent);
+      border-radius: 3px 3px 0 0;
+      animation: barPulse 3.5s ease-in-out infinite;
+    }
+    .bars i:nth-child(1) { height: 30%; animation-delay: 0s; }
+    .bars i:nth-child(2) { height: 55%; animation-delay: .3s; }
+    .bars i:nth-child(3) { height: 40%; animation-delay: .6s; }
+    .bars i:nth-child(4) { height: 70%; animation-delay: .9s; }
+    .bars i:nth-child(5) { height: 45%; animation-delay: 1.2s; }
+    .bars i:nth-child(6) { height: 65%; animation-delay: 1.5s; }
+    .bars i:nth-child(7) { height: 35%; animation-delay: 1.8s; }
+    .bars i:nth-child(8) { height: 50%; animation-delay: 2.1s; }
+    .bars i:nth-child(9) { height: 25%; animation-delay: 2.4s; }
+
+    .lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: .14;
+    }
+    .lines path {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .dust {
+      position: absolute;
+      inset: 0;
+    }
+    .dust i {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: .4;
+      animation: float 12s linear infinite;
+    }
+    .dust i:nth-child(1) { left: 12%; top: 80%; animation-delay: 0s; }
+    .dust i:nth-child(2) { left: 35%; top: 65%; animation-delay: 2s; }
+    .dust i:nth-child(3) { left: 58%; top: 85%; animation-delay: 4s; }
+    .dust i:nth-child(4) { left: 78%; top: 60%; animation-delay: 1s; }
+    .dust i:nth-child(5) { left: 92%; top: 75%; animation-delay: 3s; }
+
+    /* ===== LAYOUT ===== */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      animation: rise .8s .1s both;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      color: var(--soft);
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      color: var(--blue);
+      text-decoration: none;
+      background: rgba(31, 107, 255, .1);
+      border: 1px solid rgba(31, 107, 255, .35);
+      white-space: nowrap;
+      transition: background .3s, color .3s, transform .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .badge:hover,
+    .badge:focus-visible {
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 0 24px;
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(1.9rem, 7vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      background: linear-gradient(180deg, #fff 30%, #9fc0ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      max-width: 14ch;
+      margin: 0 auto;
+      animation: rise .9s .2s both;
+    }
+
+    .rule {
+      width: 64px;
+      height: 3px;
+      border-radius: 3px;
+      margin: 20px auto 0;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      animation: rise .9s .3s both;
+    }
+
+    .sub {
+      margin: 18px auto 0;
+      max-width: 38ch;
+      font-size: clamp(.85rem, 2.4vw, .98rem);
+      line-height: 1.7;
+      color: var(--soft);
+      animation: rise .9s .35s both;
+    }
+
+    /* ===== EDUCATION FEATURES ===== */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 36px;
+      animation: rise .9s .45s both;
+    }
+
+    .feature {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      font-weight: 600;
+      color: #c8d6e5;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color .3s, transform .2s;
+    }
+
+    .feature:hover {
+      border-color: rgba(31, 107, 255, .5);
+      transform: translateY(-2px);
+    }
+
+    .feature svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex: none;
+    }
+
+    /* ===== CTA BUTTON ===== */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      min-height: 58px;
+      padding: 0 44px;
+      border-radius: 14px;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .1em;
+      color: #000;
+      text-decoration: none;
+      background: #fff;
+      box-shadow: 0 0 0 1px #fff, 0 12px 36px -10px var(--blue-glow);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s cubic-bezier(.2, .7, .2, 1), background .3s, color .3s, box-shadow .3s;
+      animation: rise 1s .5s both;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(31, 107, 255, .35), transparent);
+      transform: skewX(-20deg);
+      transition: left .7s;
+    }
+
+    .cta:hover,
+    .cta:focus-visible {
+      transform: translateY(-3px);
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 0 0 1px var(--blue), 0 18px 44px -10px var(--blue-glow);
+      outline: none;
+    }
+
+    .cta:hover::after,
+    .cta:focus-visible::after {
+      left: 130%;
+    }
+
+    .cta:active {
+      transform: scale(.97);
+    }
+
+    /* ===== NOTE ===== */
+    .note {
+      margin: 64px auto 0;
+      max-width: 46ch;
+      font-size: .82rem;
+      line-height: 1.7;
+      color: var(--soft);
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .04);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 22px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      text-align: center;
+      font-size: .75rem;
+      color: var(--soft);
+      border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, .6);
+      margin-top: 64px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes drift1 {
+      from { transform: translate(0, 0); }
+      to { transform: translate(8vmax, 6vmax); }
+    }
+    @keyframes drift2 {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-6vmax, -8vmax); }
+    }
+    @keyframes barPulse {
+      0%, 100% { opacity: .5; }
+      50% { opacity: 1; }
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: .4; }
+      50% { opacity: .8; }
+      100% { transform: translateY(-100vh) scale(1.4); opacity: 0; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 480px) {
+      .brand { font-size: .66rem; }
+      .badge { font-size: .68rem; padding: 6px 10px; }
+      .cta { width: 100%; max-width: 340px; padding: 0 20px; }
+      .wrap { padding: 18px 16px 60px; }
+      .hero { padding: 32px 0 16px; }
+      .features { gap: 10px; }
+      .feature { font-size: .72rem; padding: 8px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .dust { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== BACKGROUND FX ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="beam m1"></div>
+    <div class="beam m2"></div>
+    <div class="grid"></div>
+    <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <svg class="lines" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path d="M0 640 L120 590 L230 615 L350 500 L470 540 L590 410 L710 460 L830 330 L950 370 L1070 250 L1200 280" />
+    </svg>
+    <div class="dust"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ===== CONTENT ===== -->
+  <div class="wrap">
+    <header>
+      <div class="brand">🎮 JONATHAN X GAMING</div>
+      <a class="badge" href="https://t.me/+qMZovdBLkEM2ZjQ1" target="_blank" rel="noopener noreferrer">JOIN FREE</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>JONATHAN X GAMING</h1>
+        <div class="rule"></div>
+        <p class="sub">Educational gaming content, tips, and community updates — learn, play, and grow together.</p>
+
+        <!-- ===== EDUCATION FEATURES ===== -->
+        <div class="features">
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            Gaming Tips
+          </span>
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            Daily Updates
+          </span>
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Community
+          </span>
+          <span class="feature">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            Skill Building
+          </span>
+        </div>
+
+        <a class="cta" href="https://t.me/+qMZovdBLkEM2ZjQ1" target="_blank" rel="noopener noreferrer">
+          JOIN TELEGRAM
+        </a>
+      </section>
+
+      <p class="note">
+        This channel shares educational gaming content for entertainment and learning purposes only. No gambling or financial advice is provided. Join free and learn at your own pace.
+      </p>
+    </main>
+
+    <footer>
+      © 2026 JONATHAN X GAMING 🎮 All rights reserved. Educational content only.
+    </footer>
+  </div>
+
+  <!-- ===== ANCHOR.JS (optional, for anchor links) ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+          integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg="
+          crossorigin="anonymous"></script>
+  <script>anchors.add();</script>
+
+</body>
+</html>
